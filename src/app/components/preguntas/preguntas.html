@@ -1,0 +1,36 @@
+<section id="preguntas" class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-8">
+        <h2 class="text-center mb-4">Preguntas frecuentes</h2>
+        <div class="accordion" id="acordeonFaq">
+          @for (item of preguntas; track item.id; let primera = $first) {
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button
+                  class="accordion-button"
+                  [class.collapsed]="!primera"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  [attr.data-bs-target]="'#faq-' + item.id"
+                  [attr.aria-expanded]="primera"
+                  [attr.aria-controls]="'faq-' + item.id"
+                >
+                  {{ item.pregunta }}
+                </button>
+              </h3>
+              <div
+                [id]="'faq-' + item.id"
+                class="accordion-collapse collapse"
+                [class.show]="primera"
+                data-bs-parent="#acordeonFaq"
+              >
+                <div class="accordion-body">{{ item.respuesta }}</div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
