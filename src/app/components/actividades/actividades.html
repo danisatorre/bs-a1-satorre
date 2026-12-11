@@ -1,0 +1,13 @@
+<section id="actividades" class="py-5 bg-body-tertiary">
+  <div class="container">
+    <h2 class="text-center mb-2">Actividades</h2>
+    <p class="text-center text-secondary mb-4">Elige la que más te guste. Cuotas mensuales.</p>
+    <div class="row g-4">
+      @for (actividad of actividades; track actividad.id) {
+        <div class="col-12 col-sm-6 col-lg-4" [id]="actividad.id">
+          <app-actividad-card [actividad]="actividad" />
+        </div>
+      }
+    </div>
+  </div>
+</section>

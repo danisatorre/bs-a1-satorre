@@ -1,0 +1,16 @@
+<article class="card h-100 shadow-sm">
+  <img [src]="actividad().imagen" class="card-img-top" [alt]="actividad().nombre" />
+  <div class="card-body d-flex flex-column">
+    <h3 class="card-title h5">{{ actividad().nombre | uppercase }}</h3>
+    <p class="card-text">{{ actividad().descripcion }}</p>
+    <p class="small text-secondary mb-3">{{ actividad().nivel }}</p>
+    <div class="d-flex justify-content-between align-items-center mt-auto">
+      <span class="fs-5 fw-bold text-primary">{{ actividad().cuota | currency: 'EUR' : 'symbol' : '1.0-0' : 'es' }}/mes</span>
+      @if (actividad().plazasLibres > 0) {
+        <span class="badge text-bg-success">{{ actividad().plazasLibres }} plazas</span>
+      } @else {
+        <span class="badge text-bg-danger">Completo</span>
+      }
+    </div>
+  </div>
+</article>
