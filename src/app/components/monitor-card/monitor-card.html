@@ -1,0 +1,12 @@
+<article class="card h-100 text-center border-0 shadow-sm p-3">
+  <img
+    [src]="monitor().foto"
+    class="rounded-circle mx-auto mb-3"
+    width="140"
+    height="140"
+    [alt]="'Foto de ' + monitor().nombre"
+  />
+  <h3 class="h5 mb-1">{{ monitor().nombre }}</h3>
+  <p class="text-primary fw-semibold mb-1">{{ monitor().especialidad }}</p>
+  <p class="small text-secondary mb-0">{{ monitor().anios }} años en el club</p>
+</article>

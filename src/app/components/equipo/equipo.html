@@ -1,0 +1,12 @@
+<section id="equipo" class="py-5 bg-body-tertiary">
+  <div class="container">
+    <h2 class="text-center mb-4">Nuestro equipo</h2>
+    <div class="row g-4">
+      @for (monitor of monitores; track monitor.nombre) {
+        <div class="col-12 col-sm-6 col-lg-3">
+          <app-monitor-card [monitor]="monitor" />
+        </div>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+<section id="horario" class="py-5">
+  <div class="container">
+    <h2 class="text-center mb-4">Horario semanal</h2>
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped text-center align-middle">
+        <thead class="table-primary">
+          <tr>
+            <th scope="col">Hora</th>
+            @for (dia of dias; track dia) {
+              <th scope="col">{{ dia }}</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (sesion of sesiones; track sesion.hora) {
+            <tr>
+              <th scope="row">{{ sesion.hora }}</th>
+              @for (clase of sesion.dias; track $index) {
+                <td>
+                  @if (clase) {
+                    {{ clase }}
+                  } @else {
+                    <span class="text-body-tertiary">—</span>
+                  }
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
