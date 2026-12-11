@@ -1,59 +1,70 @@
-# BsA1Satorre
+# BS-A1 · Web de un club deportivo
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+Web informativa del club ficticio «CD Ontinyent» con actividades, horario semanal, equipo de monitores, preguntas frecuentes y datos de contacto.
 
-## Development server
+Ejercicio de nivel fácil de Diseño de Interfaces Web hecho con **Angular** y **Bootstrap 5**.
 
-To start a local development server, run:
+## Instalación y ejecución
+
+Requisitos: Node.js LTS y npm (y Angular CLI: `npm install -g @angular/cli`).
 
 ```bash
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Abre http://localhost:4200 en el navegador.
 
-## Code scaffolding
+Para generar la versión de producción: `npm run build`.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Estructura de componentes
 
-```bash
-ng generate component component-name
+```
+src/app/
+├── app.ts / app.html        (componente raíz)
+├── data/club.ts             (interfaces y arrays de datos)
+└── components/              (todos standalone, creados con ng generate component)
+    ├── navbar/              (menú con dropdown de actividades)
+    ├── cabecera/            (imagen de fondo y botones de acción)
+    ├── actividades/         (rejilla de actividades con @for)
+    ├── actividad-card/      (tarjeta, recibe la actividad con input())
+    ├── horario/             (tabla semanal)
+    ├── equipo/              (rejilla de monitores)
+    ├── monitor-card/        (tarjeta de monitor con input())
+    ├── preguntas/           (accordion de preguntas frecuentes)
+    └── pie/                 (contacto)
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+| Componente | Recibe | Qué hace |
+|---|---|---|
+| `Navbar` | — | Dropdown de actividades generado con @for. |
+| `Cabecera` | — | Imagen de fondo con capa oscura y botones de llamada a la acción. |
+| `Actividades` | — | Array de actividades en el componente y rejilla col-12 col-sm-6 col-lg-4 con @for. |
+| `ActividadCard` | actividad (input.required) | Muestra cuota con el pipe currency, nombre con uppercase y plazas con @if / @else. |
+| `Horario` | — | Tabla con @for anidados y @if para las horas sin clase. |
+| `Equipo / MonitorCard` | monitor (input.required) | Foto, nombre y especialidad de cada monitor. |
+| `Preguntas` | — | Accordion de Bootstrap generado con @for. |
+| `Pie` | — | Datos de contacto y año actual. |
 
-```bash
-ng generate --help
-```
+## Requisitos cubiertos
 
-## Building
+- Navbar con menú desplegable (dropdown) de actividades.
+- Cabecera con imagen de fondo y botón de llamada a la acción.
+- Actividades en cards generadas con @for desde un array del componente.
+- Tabla de horarios semanales.
+- Equipo de monitores con foto, nombre y especialidad.
+- Pie con datos de contacto.
+- 9 componentes standalone creados con ng generate component (mínimo pedido: 5).
+- Uso de @for, @if e input().
+- Ampliaciones: acordeón de preguntas frecuentes y pipes uppercase y currency.
 
-To build the project run:
+## Recursos
 
-```bash
-ng build
-```
+- Documentación oficial de Bootstrap (getbootstrap.com/docs) y de Angular (angular.dev).
+- Las imágenes son ilustraciones SVG propias guardadas en `public/img`.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Origen del código
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- El código de este proyecto lo he hecho yo con ayuda de IA y de la documentación oficial de bootstrap y de Angular
+- Los datos que hay en `data/club.ts` son datos ficticios generados por IA
+- La IA la he usado también para que me genere los svg que uso de imagenes en la web
