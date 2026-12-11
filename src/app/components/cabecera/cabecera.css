@@ -1,0 +1,6 @@
+.cabecera {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('/img/cabecera.svg');
+  background-size: cover;
+  background-position: center;
+  min-height: 70vh;
+}
